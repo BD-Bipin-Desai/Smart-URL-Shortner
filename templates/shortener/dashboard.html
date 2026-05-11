@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Short.ly{% endblock %}
+
+{% block content %}
+<div class="flex-between mb-4">
+    <h1>Welcome, {{ request.user.username }}</h1>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total_urls }}</h3>
+        <p class="mt-1 text-accent">Total URLs</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_clicks }}</h3>
+        <p class="mt-1 text-accent">Total Clicks</p>
+    </div>
+</div>
+
+<div class="glass-panel overflow-auto">
+    <h2 class="mb-3">Your Links</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Original URL</th>
+                <th>Short URL</th>
+                <th>Clicks</th>
+                <th>Created</th>
+                <th>QR Code</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for url in user_urls %}
+            <tr>
+                <td class="truncate-text">{{ url.original_url }}</td>
+                <td><a href="{{ request.scheme }}://{{ request.get_host }}/{{ url.short_code }}" target="_blank">{{ request.get_host }}/{{ url.short_code }}</a></td>
+                <td class="fw-600">{{ url.clicks }}</td>
+                <td>{{ url.created_at|date:"M d, Y" }}</td>
+                <td>
+                    {% if url.qr_code %}
+                        <button onclick="openQR('{{ url.qr_code.url }}')" class="btn-sm">View QR</button>
+                    {% else %}
+                        <span class="fs-xs text-secondary">N/A</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center">No URLs generated yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Short.ly{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    {% include 'includes/navbar.html' %}
+
+    <div class="container">
+        {% include 'includes/messages.html' %}
+        {% block content %}{% endblock %}
+    </div>
+
+    {% include 'includes/footer.html' %}
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

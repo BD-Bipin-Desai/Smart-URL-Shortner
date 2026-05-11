@@ -1,0 +1,47 @@
+/* Override Django Admin's default CSS variables with Short.ly theme colors */
+:root {
+    --primary: #6366f1; /* App Accent Color */
+    --secondary: #4f46e5; /* Accent Hover */
+    --link-fg: #6366f1;
+    --link-hover-color: #4f46e5;
+    --link-selected-fg: #6366f1;
+    
+    --header-color: #f8fafc; /* Text Primary */
+    --header-bg: #0f172a; /* Dark Navy Background */
+    --header-link-color: #f8fafc;
+    
+    --breadcrumbs-fg: #a5b4fc;
+    --breadcrumbs-bg: #1e1b4b; /* Deep Indigo Background */
+    --breadcrumbs-link-fg: #f8fafc;
+    --breadcrumbs-link-selected-fg: #ffffff;
+    
+    --button-fg: #ffffff;
+    --button-bg: #6366f1;
+    --button-hover-bg: #4f46e5;
+    
+    --default-button-bg: #1e1b4b;
+    --default-button-hover-bg: #0f172a;
+    
+    --object-tools-bg: #4f46e5;
+    --object-tools-hover-bg: #6366f1;
+}
+
+/* Enhance specific elements to match the SaaS look */
+#header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+div.breadcrumbs {
+    background: #1e1b4b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: #1e1b4b;
+    color: #f8fafc;
+}
+
+a:link, a:visited {
+    color: var(--link-fg);
+}
